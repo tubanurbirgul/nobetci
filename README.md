@@ -2,7 +2,7 @@
 
 Linux SSH, Apache ve Windows loglarını ortak bir formata çeviren, YAML kurallarıyla saldırı tespit eden, alarm üreten ve **tespitlerinin ne kadar doğru olduğunu ölçen** bir mini SIEM (Security Information and Event Management).
 
-<!-- GitHub'a yükledikten sonra CI rozeti için: ![CI](https://github.com/<kullanici>/<repo>/actions/workflows/ci.yml/badge.svg) -->
+[![CI](https://github.com/tubanurbirgul/nobetci/actions/workflows/ci.yml/badge.svg)](https://github.com/tubanurbirgul/nobetci/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 
 > **Durum:** 3 paketin üçü de tamamlandı: çekirdek (simülatör, log okuyucular, kural motoru, ölçüm), rollü ve canlı web paneli, maskelenmiş veriyle yapay zekâ alarm açıklaması, Docker ve CI. Bkz. [Yol haritası](#yol-haritası).
 
@@ -13,7 +13,7 @@ Hazır bir SIEM (Wazuh, ELK) kurmak yerine, bir SIEM'in nasıl çalıştığın�
 ## Hızlı başlangıç (Windows PowerShell)
 
 ```powershell
-git clone <repo-adresi> nobetci
+git clone https://github.com/tubanurbirgul/nobetci.git
 cd nobetci
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
