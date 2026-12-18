@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Gizli bilgiler
+.env
+
+# Üretilen veriler
+*.db
+*.db-wal
+*.db-shm
+instance/
+ornek_veri/
+data/gercek/
+ornekler.csv
+
+# Kişisel çalışma notları (GitHub'a gitmez)
+notlar/
+
+# Editör / işletim sistemi
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+.claude/
+build/
+dist/

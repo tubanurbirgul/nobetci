@@ -1,0 +1,13 @@
+id: ssh_brute_force
+ad: SSH Brute-Force Saldırısı
+aciklama: Kısa sürede aynı IP adresinden çok sayıda başarısız SSH girişi.
+mitre: T1110.001
+onem: yuksek
+tip: esik
+kosul:
+  log_type: ssh
+  event_type: ssh_failed
+grupla: src_ip
+pencere_sn: 60
+esik: 5
+ozet: "{src_ip} adresinden {sayi} başarısız SSH girişi ({baslangic}-{bitis})"

@@ -1,0 +1,7 @@
+# gitleaks yapılandırması: varsayılan kurallar + üçüncü taraf küçültülmüş kütüphaneler hariç
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Repoya eklenmiş üçüncü taraf arayüz kütüphaneleri (Chart.js, Leaflet, Socket.IO)"
+paths = ['''nobetci/web/static/vendor/.*''']

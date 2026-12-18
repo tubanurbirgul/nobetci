@@ -1,0 +1,16 @@
+services:
+  nobetci:
+    build: .
+    image: nobetci:latest
+    # Panel sadece bu bilgisayardan erişilebilir; ağa açmak için HTTPS ve .env ayarları gerekir
+    ports:
+      - "127.0.0.1:5000:5000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - nobetci-veri:/data
+    restart: unless-stopped
+
+volumes:
+  nobetci-veri:

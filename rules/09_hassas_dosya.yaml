@@ -1,0 +1,21 @@
+id: hassas_dosya
+ad: Hassas Dosya Erişim Denemesi
+aciklama: Yapılandırma, yedek ve sürüm kontrol dosyalarına erişim denemesi.
+mitre: T1552.001
+onem: orta
+tip: desen
+kosul:
+  log_type: web
+desen:
+  alan: path
+  ifadeler:
+    - "(^|/)\\.env($|[/?])"
+    - "(^|/)\\.git($|[/?])"
+    - "(^|/)\\.(htpasswd|htaccess|ds_store)$"
+    - "phpmyadmin"
+    - "wp-config\\.php"
+    - "(^|/)backup[^/]*\\.(zip|tar|gz|tgz|sql|rar)$"
+    - "\\.(bak|old|swp)$"
+grupla: src_ip
+birlestir_sn: 600
+ozet: "{src_ip} adresinden {sayi} hassas dosya erişim denemesi ({baslangic}-{bitis})"

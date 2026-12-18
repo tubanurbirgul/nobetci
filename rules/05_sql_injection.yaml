@@ -1,0 +1,22 @@
+id: sql_injection
+ad: SQL Injection Denemesi
+aciklama: İstek adresinde SQL enjeksiyonu kalıpları (URL kodlaması çözülerek aranır).
+mitre: T1190
+onem: yuksek
+tip: desen
+kosul:
+  log_type: web
+desen:
+  alan: path
+  ifadeler:
+    - "union(\\s|/\\*.*?\\*/)+(all\\s+)?select"
+    - "'\\s*(or|and)\\s+['\"\\d]"
+    - "\\b(or|and)\\s+\\d+\\s*=\\s*\\d+"
+    - "\\b(sleep|benchmark|pg_sleep)\\s*\\("
+    - "information_schema"
+    - "'\\s*;?\\s*--"
+    - ";\\s*(drop|insert|delete|update|truncate)\\s"
+    - "@@version"
+grupla: src_ip
+birlestir_sn: 600
+ozet: "{src_ip} adresinden {sayi} SQL injection denemesi ({baslangic}-{bitis})"

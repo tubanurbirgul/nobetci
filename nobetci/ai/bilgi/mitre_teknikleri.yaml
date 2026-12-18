@@ -1,0 +1,274 @@
+# Nöbetçi bilgi tabanı: MITRE ATT&CK tekniklerinin Türkçe özetleri.
+#
+# Metinler MITRE ATT&CK sayfaları referans alınarak bu proje için kendi cümlelerimle yazıldı;
+# resmi çeviri değildir. Ayrıntı için her kaydın url alanına bakın.
+# MITRE ATT&CK® The MITRE Corporation'ın tescilli markasıdır.
+#
+# Alanlar: id, ad, taktik, ozet, belirtiler, yanlis_alarm, mudahale, onlem, url
+
+- id: T1110
+  ad: Kaba Kuvvet (Brute Force)
+  taktik: Kimlik Bilgisi Erişimi
+  ozet: >
+    Saldırgan parolayı bilmediği bir hesaba, çok sayıda parola deneyerek girmeye çalışır.
+    Deneme doğrudan oturum açma servisine (SSH, RDP, web giriş formu) ya da ele geçirilmiş
+    parola özetlerine karşı yapılabilir.
+  belirtiler:
+    - Kısa sürede aynı kaynaktan çok sayıda başarısız oturum açma
+    - Windows'ta art arda 4625 olayları, Linux'ta "Failed password" satırları
+    - Hesap kilitlenme olayları
+  yanlis_alarm:
+    - Parolasını unutan veya eski parolayı kaydetmiş bir kullanıcı ya da servis
+    - Yanlış yapılandırılmış bir izleme veya yedekleme betiği
+  mudahale:
+    - Kaynak IP'yi güvenlik duvarında geçici olarak engelleyin
+    - Hedeflenen hesaplarda başarılı giriş olup olmadığını kontrol edin
+    - Gerekirse hesap parolalarını sıfırlayın ve oturumları sonlandırın
+  onlem:
+    - Çok faktörlü kimlik doğrulama
+    - Hesap kilitleme ve giriş hız sınırı
+    - Güçlü parola politikası
+  url: https://attack.mitre.org/techniques/T1110/
+
+- id: T1110.001
+  ad: Parola Tahmini (Password Guessing)
+  taktik: Kimlik Bilgisi Erişimi
+  ozet: >
+    Kaba kuvvetin en yaygın biçimi: saldırgan tek bir hesap (çoğunlukla root, admin,
+    Administrator gibi bilinen hesaplar) için sık kullanılan parolaları sırayla dener.
+    SSH gibi internete açık servisler otomatik araçlarla sürekli taranır.
+  belirtiler:
+    - Aynı IP'den aynı kullanıcı adına dakikada onlarca başarısız SSH girişi
+    - Ardışık bağlantılarda değişen kaynak portlar
+    - Var olmayan kullanıcı adlarıyla denemeler (invalid user)
+  yanlis_alarm:
+    - Otomasyon aracının eski anahtar veya parolayla tekrar tekrar bağlanması
+  mudahale:
+    - IP'yi engelleyin, fail2ban benzeri otomatik engellemeyi açın
+    - Saldırı süresince ve sonrasında aynı IP'den başarılı giriş olup olmadığına bakın
+    - Hedeflenen hesap root ise SSH ile root girişini kapatın
+  onlem:
+    - SSH'de parola yerine anahtar ile giriş
+    - PermitRootLogin no
+    - Giriş deneme sınırı ve MFA
+  url: https://attack.mitre.org/techniques/T1110/001/
+
+- id: T1110.003
+  ad: Parola Püskürtme (Password Spraying)
+  taktik: Kimlik Bilgisi Erişimi
+  ozet: >
+    Saldırgan tek bir hesaba çok parola denemek yerine, az sayıda yaygın parolayı çok sayıda
+    farklı hesap üzerinde dener. Böylece hesap başına deneme sayısı düşük kalır ve hesap
+    kilitleme kurallarına takılmaz.
+  belirtiler:
+    - Aynı IP'den kısa sürede çok sayıda farklı kullanıcı adıyla başarısız giriş
+    - Her kullanıcı için yalnızca bir iki deneme
+    - Kullanıcı adlarının bir sözlükten geldiğini gösteren desen (alfabetik, yaygın adlar)
+  yanlis_alarm:
+    - Birden çok hesabı yöneten bir sistemin yanlış yapılandırılması
+  mudahale:
+    - IP'yi engelleyin
+    - Denenen hesapların listesini çıkarın, bunlardan herhangi birinde başarılı giriş var mı bakın
+    - Denenen parolalar biliniyorsa bu parolaları kullanan hesapları zorunlu parola değişikliğine alın
+  onlem:
+    - Yaygın ve sızmış parolaları yasaklayan parola politikası
+    - MFA
+    - Kullanıcı başına değil IP başına da deneme sınırı
+  url: https://attack.mitre.org/techniques/T1110/003/
+
+- id: T1078
+  ad: Geçerli Hesapların Kullanımı (Valid Accounts)
+  taktik: İlk Erişim, Kalıcılık, Yetki Yükseltme, Savunmadan Kaçınma
+  ozet: >
+    Saldırgan çaldığı, tahmin ettiği veya satın aldığı gerçek bir hesap bilgisiyle sisteme
+    meşru bir kullanıcı gibi girer. Giriş başarılı olduğu için tek başına bir hata üretmez;
+    bağlam (önceki başarısız denemeler, olağan dışı saat veya konum) ile fark edilir.
+  belirtiler:
+    - Kaba kuvvet denemelerinin hemen ardından aynı kaynaktan başarılı giriş
+    - Kullanıcının olağan çalışma saatleri dışında giriş
+    - Kullanıcının daha önce hiç görülmemiş bir IP veya ülkeden giriş
+  yanlis_alarm:
+    - Gece nöbetindeki veya seyahatteki gerçek çalışan
+    - Parolasını birkaç kez yanlış girip sonra doğru giren kullanıcı
+  mudahale:
+    - Kullanıcıyla doğrudan iletişime geçip girişin ona ait olup olmadığını doğrulayın
+    - Doğrulanamazsa oturumu sonlandırın, parolayı sıfırlayın, hesabı geçici olarak kilitleyin
+    - Giriş sonrası çalıştırılan komutları ve erişilen dosyaları inceleyin
+  onlem:
+    - MFA
+    - Kullanıcı bazlı olağan davranış profili (saat, konum)
+    - En az yetki ilkesi
+  url: https://attack.mitre.org/techniques/T1078/
+
+- id: T1190
+  ad: Halka Açık Uygulamanın İstismarı (Exploit Public-Facing Application)
+  taktik: İlk Erişim
+  ozet: >
+    Saldırgan internete açık bir web uygulamasındaki zafiyeti (SQL injection, path traversal,
+    komut enjeksiyonu gibi) kullanarak sisteme ilk erişimi elde etmeye çalışır. İstekler
+    genellikle otomatik tarayıcılarla (sqlmap gibi) gönderilir.
+  belirtiler:
+    - URL veya parametrelerde SQL ifadeleri (UNION SELECT, OR 1=1, yorum işaretleri)
+    - Sistem dosyası yolları ve ../ dizileri (ör. /etc/passwd)
+    - Saldırı aracı user-agent değerleri, aynı uç noktaya çok sayıda farklı yük
+    - Hata kodlarında (500) ani artış
+  yanlis_alarm:
+    - Arama kutusuna SQL veya kod örneği yazan meşru kullanıcı
+    - Yetkili güvenlik taraması
+  mudahale:
+    - İsteklerin yanıt kodlarına ve boyutlarına bakarak saldırının başarılı olup olmadığını değerlendirin (200 ve büyük yanıt şüphelidir)
+    - Uygulama ve veritabanı loglarında aynı zaman aralığını inceleyin
+    - IP'yi engelleyin, ilgili zafiyeti yamayın veya WAF kuralı ekleyin
+  onlem:
+    - Parametreli sorgular, girdi doğrulama
+    - Web uygulama güvenlik duvarı (WAF)
+    - Düzenli zafiyet taraması ve yama yönetimi
+  url: https://attack.mitre.org/techniques/T1190/
+
+- id: T1059.007
+  ad: JavaScript ile Komut Çalıştırma (Command and Scripting Interpreter - JavaScript)
+  taktik: Yürütme
+  ozet: >
+    Saldırgan kurbanın tarayıcısında JavaScript çalıştırmaya çalışır. Web loglarında bu
+    genellikle XSS (siteler arası betik çalıştırma) denemesi olarak görülür: parametrelere
+    script etiketleri veya onerror gibi olay işleyicileri yerleştirilir. Başarılı olursa
+    oturum çerezleri çalınabilir veya kullanıcı adına işlem yapılabilir.
+  belirtiler:
+    - URL'de <script>, javascript:, onerror=, onload= gibi ifadeler
+    - Kodlanmış (%3Cscript%3E) veya büyük/küçük harf karıştırılmış yükler
+    - document.cookie gibi çerez erişimi içeren yükler
+  yanlis_alarm:
+    - Kod paylaşım veya destek formlarına örnek HTML yapıştıran kullanıcılar
+  mudahale:
+    - Yükün yansıtıldığı sayfanın çıktıyı kaçışlayıp kaçışlamadığını test edin
+    - Saldırının kalıcı (veritabanına kaydedilen) olup olmadığını kontrol edin
+    - Gerekirse etkilenen kullanıcıların oturumlarını sonlandırın
+  onlem:
+    - Çıktı kaçışlama, Content-Security-Policy başlığı
+    - HttpOnly çerezler
+  url: https://attack.mitre.org/techniques/T1059/007/
+
+- id: T1595.003
+  ad: Sözlükle Tarama (Active Scanning - Wordlist Scanning)
+  taktik: Keşif
+  ozet: >
+    Saldırgan bir web sunucusunda gizli dizinleri, yönetim panellerini ve yedek dosyaları
+    bulmak için bir kelime listesindeki yolları sırayla dener (gobuster, dirb gibi araçlar).
+    Bu bir saldırı öncesi keşif adımıdır; bulunan sayfalar sonraki saldırılarda kullanılır.
+  belirtiler:
+    - Aynı IP'den kısa sürede çok sayıda 404 yanıtı
+    - /admin, /backup, /.git, /wp-login.php gibi yaygın yolların denenmesi
+    - Tarama aracı user-agent değeri
+  yanlis_alarm:
+    - Arama motoru botları ve site izleme servisleri
+    - Kırık bağlantıları takip eden meşru tarayıcılar
+  mudahale:
+    - 404 dışındaki yanıtları (200, 403) inceleyin; bulunan yollar korumalı mı kontrol edin
+    - Bot ise ters DNS ile gerçekten iddia ettiği kuruma ait olup olmadığını doğrulayın
+    - Kötü niyetliyse IP'yi engelleyin
+  onlem:
+    - Gereksiz dizin ve yedek dosyaları sunucudan kaldırma
+    - Yönetim panellerini IP kısıtlaması arkasına alma
+    - İstek hız sınırı
+  url: https://attack.mitre.org/techniques/T1595/003/
+
+- id: T1552.001
+  ad: Dosyalardaki Kimlik Bilgileri (Unsecured Credentials - Credentials In Files)
+  taktik: Kimlik Bilgisi Erişimi
+  ozet: >
+    Saldırgan parola, API anahtarı veya bağlantı bilgisi içeren dosyalara erişmeye çalışır:
+    .env, config.php, .git klasörü, yedek dosyaları, SSH anahtarları. Web sunucusu bu
+    dosyaları yanlışlıkla dışarı sunuyorsa gizli bilgiler doğrudan ele geçer.
+  belirtiler:
+    - /.env, /.git/config, /config.php.bak, /id_rsa gibi isteklere
+    - Bu isteklerden 200 yanıtı dönmesi (kritik)
+  yanlis_alarm:
+    - Güvenlik tarayıcıları; ancak 200 yanıtı her durumda incelenmelidir
+  mudahale:
+    - Yanıt 200 ise dosyanın içeriğindeki tüm gizli bilgileri hemen değiştirin (anahtar rotasyonu)
+    - Web sunucusunun bu dosyaları sunmasını engelleyin
+    - Sızan anahtarlarla yapılmış erişimleri ilgili servislerin loglarında arayın
+  onlem:
+    - Gizli bilgileri web kök dizininin dışında ve ortam değişkenlerinde tutma
+    - Repoda gizli bilgi taraması (gitleaks)
+  url: https://attack.mitre.org/techniques/T1552/001/
+
+- id: T1136.001
+  ad: Yerel Hesap Oluşturma (Create Account - Local Account)
+  taktik: Kalıcılık
+  ozet: >
+    Sisteme erişim kazanan saldırgan, erişimini kaybetmemek için yeni bir yerel hesap açar.
+    Windows'ta bu 4720 olayı üretir. Hesap adı çoğu zaman göze batmaması için servis hesabı
+    veya destek hesabı gibi seçilir.
+  belirtiler:
+    - Değişiklik kaydı olmadan oluşturulan yeni hesap
+    - Mesai dışında veya yetkisi olmayan bir hesap tarafından açılan hesap
+    - Yeni hesabın hemen ardından yetkili gruplara eklenmesi
+  yanlis_alarm:
+    - IT ekibinin işe yeni başlayan için açtığı hesap
+  mudahale:
+    - Hesabı kimin, ne zaman açtığını ve bir talep kaydı olup olmadığını doğrulayın
+    - Talep yoksa hesabı devre dışı bırakın ve hesabı açan oturumu inceleyin
+  onlem:
+    - Hesap açma yetkisinin sınırlı kişilerde olması
+    - Hesap yaşam döngüsü için onay süreci
+  url: https://attack.mitre.org/techniques/T1136/001/
+
+- id: T1098
+  ad: Hesap Değiştirme (Account Manipulation)
+  taktik: Kalıcılık, Yetki Yükseltme
+  ozet: >
+    Saldırgan bir hesabın yetkilerini veya ayarlarını değiştirerek erişimini kalıcı ve güçlü
+    hale getirir. En tehlikeli örneği bir hesabın Administrators veya Domain Admins gibi
+    yönetici gruplarına eklenmesidir (Windows 4728, 4732, 4756 olayları).
+  belirtiler:
+    - Yönetici grubuna beklenmeyen üye eklenmesi
+    - Yeni oluşturulmuş bir hesabın kısa süre içinde yönetici yapılması
+  yanlis_alarm:
+    - Onaylı bir yetki talebi sonucunda yapılan değişiklik
+  mudahale:
+    - Değişikliğin onaylı bir talebe dayanıp dayanmadığını hemen doğrulayın
+    - Dayanmıyorsa üyeliği kaldırın, ilgili hesabı kilitleyin, olayı kritik olay olarak yükseltin
+    - Değişikliği yapan hesabın (actor) ele geçirilmiş olabileceğini varsayıp onu da inceleyin
+  onlem:
+    - Yönetici grup üyeliklerinin sürekli izlenmesi
+    - Ayrıcalıklı erişim yönetimi ve onay süreci
+  url: https://attack.mitre.org/techniques/T1098/
+
+- id: T1021.004
+  ad: Uzak Servisler - SSH (Remote Services - SSH)
+  taktik: Yanal Hareket
+  ozet: >
+    Geçerli hesap bilgisi elde eden saldırgan SSH ile sunucuya bağlanır ve buradan ağdaki
+    diğer sistemlere geçmeye çalışır. Ele geçirilmiş bir sunucudan iç ağdaki başka
+    sunuculara yapılan SSH bağlantıları yanal hareketin işaretidir.
+  belirtiler:
+    - Başarılı SSH girişinin ardından iç ağdaki başka sunuculara bağlantı
+    - Daha önce SSH kullanmayan hesaplarla giriş
+  yanlis_alarm:
+    - Yöneticilerin bastion (atlama) sunucusu üzerinden olağan bağlantıları
+  mudahale:
+    - Girişin ardından yapılan bağlantıları ve çalıştırılan komutları çıkarın
+    - Kullanılan anahtar veya parolayı iptal edin
+  onlem:
+    - Ağ bölümlendirme, SSH erişiminin bastion sunucusuyla sınırlanması
+  url: https://attack.mitre.org/techniques/T1021/004/
+
+- id: T1595
+  ad: Aktif Tarama (Active Scanning)
+  taktik: Keşif
+  ozet: >
+    Saldırgan hedef sistemleri doğrudan yoklayarak açık portları, servisleri, yazılım
+    sürümlerini ve zafiyetleri belirler. İnternete açık her sistem gün boyu otomatik
+    taramalara maruz kalır; önemli olan taramanın ardından gelen hedefli saldırıdır.
+  belirtiler:
+    - Bir IP'den çok sayıda farklı porta veya yola istek
+    - Zafiyet tarayıcısı user-agent değerleri
+  yanlis_alarm:
+    - Kurumun kendi zafiyet taraması, araştırma amaçlı internet taramaları
+  mudahale:
+    - Aynı IP'den tarama sonrası hedefli bir saldırı gelip gelmediğini izleyin
+    - Gereksiz açık servisleri kapatın
+  onlem:
+    - Saldırı yüzeyini küçültme, hız sınırı
+  url: https://attack.mitre.org/techniques/T1595/

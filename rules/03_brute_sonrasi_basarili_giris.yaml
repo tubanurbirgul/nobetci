@@ -1,0 +1,18 @@
+id: brute_sonrasi_basarili_giris
+ad: Brute-Force Sonrası Başarılı Giriş
+aciklama: >
+  Çok sayıda başarısız denemenin ardından aynı IP adresinden başarılı giriş yapılması.
+  Hesabın ele geçirilmiş olabileceğini gösterir. SSH ve Windows oturumları için çalışır.
+mitre: T1078
+onem: kritik
+tip: sirali
+grupla: src_ip
+pencere_sn: 600
+once:
+  en_az: 5
+  kosul:
+    event_type: [ssh_failed, win_logon_failed]
+sonra:
+  kosul:
+    event_type: [ssh_success, win_logon_success]
+ozet: "{src_ip}: {once_sayi} başarısız denemenin ardından '{user}' hesabıyla başarılı giriş"

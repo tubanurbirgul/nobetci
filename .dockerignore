@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+.env
+**/__pycache__
+**/*.pyc
+*.db
+*.db-wal
+*.db-shm
+ornek_veri/
+data/
+notlar/
+tests/
+ornekler.csv
+.pytest_cache
+.ruff_cache
+*.egg-info

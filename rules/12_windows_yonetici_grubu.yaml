@@ -1,0 +1,12 @@
+id: windows_yonetici_grubu
+ad: Yönetici Grubuna Kullanıcı Ekleme
+aciklama: Bir hesap yönetici yetkisi veren bir gruba eklendi (4728/4732/4756).
+mitre: T1098
+onem: kritik
+tip: eslesme
+kosul:
+  log_type: windows
+  event_type: win_group_member_added
+  group_name: [Administrators, Yöneticiler, Domain Admins, Enterprise Admins]
+grupla: user
+ozet: "'{user}' hesabı '{group_name}' grubuna eklendi (ekleyen: '{actor}', {baslangic})"

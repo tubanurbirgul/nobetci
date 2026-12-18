@@ -1,0 +1,14 @@
+id: mesai_disi_giris
+ad: Mesai Dışı Başarılı Giriş
+aciklama: Gece saatlerinde (yerel saatle 00:00-06:00) yapılan başarılı oturum açma.
+mitre: T1078
+onem: orta
+tip: saat
+kosul:
+  event_type: [ssh_success, win_logon_success]
+saat:
+  baslangic: "00:00"
+  bitis: "06:00"
+grupla: [src_ip, user]
+birlestir_sn: 3600
+ozet: "'{user}' hesabıyla {src_ip} adresinden mesai dışı giriş ({baslangic})"

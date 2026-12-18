@@ -1,0 +1,11 @@
+id: windows_yeni_hesap
+ad: Windows Yeni Hesap Oluşturma
+aciklama: Yeni bir kullanıcı hesabı oluşturuldu (4720). Kalıcılık sağlamak için kullanılabilir.
+mitre: T1136.001
+onem: orta
+tip: eslesme
+kosul:
+  log_type: windows
+  event_type: win_user_created
+grupla: user
+ozet: "'{actor}' tarafından yeni hesap oluşturuldu: '{user}' ({baslangic})"

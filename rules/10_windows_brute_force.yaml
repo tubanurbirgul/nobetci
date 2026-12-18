@@ -1,0 +1,13 @@
+id: windows_brute_force
+ad: Windows Oturum Brute-Force
+aciklama: Kısa sürede aynı kaynaktan çok sayıda başarısız Windows oturum açma (4625).
+mitre: T1110
+onem: yuksek
+tip: esik
+kosul:
+  log_type: windows
+  event_type: win_logon_failed
+grupla: src_ip
+pencere_sn: 60
+esik: 5
+ozet: "{src_ip} adresinden '{user}' hesabına {sayi} başarısız Windows oturumu ({baslangic}-{bitis})"

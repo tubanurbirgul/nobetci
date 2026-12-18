@@ -1,0 +1,13 @@
+id: dizin_tarama
+ad: Dizin Tarama
+aciklama: Kısa sürede çok sayıda 404 (bulunamadı) yanıtı alan istek; otomatik keşif aracı belirtisi.
+mitre: T1595.003
+onem: orta
+tip: esik
+kosul:
+  log_type: web
+  status: 404
+grupla: src_ip
+pencere_sn: 60
+esik: 20
+ozet: "{src_ip} adresinden {sayi} adet 404 yanıtlı istek ({baslangic}-{bitis})"

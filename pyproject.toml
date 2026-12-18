@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nobetci"
+version = "0.3.0"
+description = "Mini SIEM: SSH, Apache ve Windows loglarından saldırı tespiti, alarm ve ölçüm"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "SQLAlchemy>=2.0,<2.1",
+    "PyYAML>=6.0",
+    "tzdata; sys_platform == 'win32'",
+    "Flask>=3.1,<4",
+    "Flask-JWT-Extended>=4.7,<5",
+    "Flask-SocketIO>=5.4,<6",
+    "simple-websocket>=1.1",
+    "bcrypt>=4.2",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["nobetci*"]
+
+[tool.setuptools.package-data]
+"nobetci.web" = ["static/**/*"]
+"nobetci.ai" = ["bilgi/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

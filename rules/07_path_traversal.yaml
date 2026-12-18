@@ -1,0 +1,18 @@
+id: path_traversal
+ad: Path Traversal Denemesi
+aciklama: Sunucudaki yetkisiz dosyalara üst dizinlere çıkarak erişme denemesi.
+mitre: T1190
+onem: yuksek
+tip: desen
+kosul:
+  log_type: web
+desen:
+  alan: path
+  ifadeler:
+    - "\\.\\./"
+    - "\\.\\.\\\\"
+    - "/etc/(passwd|shadow)"
+    - "(win|boot)\\.ini"
+grupla: src_ip
+birlestir_sn: 600
+ozet: "{src_ip} adresinden {sayi} path traversal denemesi ({baslangic}-{bitis})"

@@ -1,0 +1,20 @@
+id: xss
+ad: XSS (Cross-Site Scripting) Denemesi
+aciklama: İstek adresinde betik enjeksiyonu kalıpları (URL kodlaması çözülerek aranır).
+mitre: T1059.007
+onem: orta
+tip: desen
+kosul:
+  log_type: web
+desen:
+  alan: path
+  ifadeler:
+    - "<\\s*script"
+    - "javascript\\s*:"
+    - "\\bon(error|load|mouseover|focus|click)\\s*="
+    - "<\\s*(img|svg|iframe)\\b"
+    - "document\\.cookie"
+    - "\\balert\\s*\\("
+grupla: src_ip
+birlestir_sn: 600
+ozet: "{src_ip} adresinden {sayi} XSS denemesi ({baslangic}-{bitis})"
