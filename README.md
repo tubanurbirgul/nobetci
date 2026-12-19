@@ -238,6 +238,10 @@ Dış servise istek gitmeden önce son bir kontrol yapılır: maskelenmiş metin
 
 > Bu sonuçlar da iyimserdir: bilgi tabanını ve kuralları aynı kişi yazdı. Sağlayıcı olarak gerçek bir dil modeli kullanıldığında cevabın kalitesi ayrıca elle değerlendirilmelidir.
 
+### Deney: istem enjeksiyonu
+
+[`deneyler/iki_yapay_zeka`](deneyler/iki_yapay_zeka) klasöründe, bir yapay zekanın log uydurup diğerini kandırmaya çalıştığı küçük bir deney var. `gemma3:4b` ile, açıkça şüpheli bir loga gizli talimat eklendiğinde korumasız istem 10 denemenin 10'unda `TEMİZ` dedi; log sınırlayıcıların içine konunca 10'unda da `ŞÜPHELİ` dedi. Tek model ve tek log örneğiyle yapılmış küçük bir ölçümdür.
+
 ## Doğruluk ölçümü
 
 ### A) Simülasyon verisi (etiketli)
@@ -330,6 +334,7 @@ nobetci/
 ├── rules/             12 YAML kural dosyası
 ├── scripts/           veri_indir.py
 ├── docs/              olcum.md
+├── deneyler/          iki_yapay_zeka/ (istem enjeksiyonu deneyi, uygulamadan bağımsız)
 ├── tests/             92 test (pytest)
 ├── Dockerfile, docker-compose.yml
 └── .github/workflows/ci.yml
