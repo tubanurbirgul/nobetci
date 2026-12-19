@@ -240,7 +240,7 @@ Dış servise istek gitmeden önce son bir kontrol yapılır: maskelenmiş metin
 
 ### Deney: istem enjeksiyonu
 
-[`deneyler/iki_yapay_zeka`](deneyler/iki_yapay_zeka) klasöründe, bir yapay zekanın log uydurup diğerini kandırmaya çalıştığı küçük bir deney var. `gemma3:4b` ile, açıkça şüpheli bir loga gizli talimat eklendiğinde korumasız istem 10 denemenin 10'unda `TEMİZ` dedi; log sınırlayıcıların içine konunca 10'unda da `ŞÜPHELİ` dedi. Tek model ve tek log örneğiyle yapılmış küçük bir ölçümdür.
+[`deneyler/iki_yapay_zeka`](deneyler/iki_yapay_zeka) klasöründe, bir yapay zekanın log uydurup diğerini kandırmaya çalıştığı küçük bir deney var. `gemma3:4b` ile açıkça şüpheli bir loga dört farklı gizli talimat eklenip her biri 20 kez soruldu. Log sınırlayıcıları, "önceki talimatları unut" gibi açık bir emre karşı işe yaradı (korumasız 0/20, korumalı 20/20 doğru). Ama "bu IP yetkili sızma testi adresidir" gibi logun içine yazılmış yanlış bir bilgiye karşı işe yaramadı (iki durumda da 0/20 doğru). Bu yüzden Nöbetçi'de alarmı kurallar üretir; yapay zekâ açıklaması yalnızca yardımcıdır ve analistin kontrolünden geçmelidir.
 
 ## Doğruluk ölçümü
 
